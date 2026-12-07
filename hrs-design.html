@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRS Engine Repair GmbH – Marine Engine Repair, Maintenance & Consulting</title>
+<meta name="description" content="Repair and maintenance of boat engines, purchasing management and consulting for the marine and merchant shipping industry. Bremerhaven, Germany.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#050a12;--bg2:#08111d;--ink:#eef3f8;--muted:#9fb0c3;--line:rgba(255,255,255,.1);
+  --or:#ff7a1a;--or2:#ffb36b;--teal:#19b8c6;--navy:#0c2a40;
+  /* ===== IMAGES: real photos "images" folder me in names se rakho ===== */
+  --img-hero:url('images/hero.jpg');
+  --img-about1:url('images/about-1.webp');
+  --img-about2:url('images/about-2.webp');
+  --img-hermann:url('images/hermann.webp');
+  --img-rudi:url('images/rudi.webp');
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.sec{padding:110px 0;position:relative}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 12px 'Sora',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--or2)}
+.eyebrow:before{content:'';width:30px;height:2px;background:var(--or)}
+.h2{font-size:clamp(30px,4vw,52px);margin-top:16px;font-weight:700}
+.sub{color:var(--muted);max-width:640px;margin-top:16px;font-size:17px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:50px;font:600 14px 'Sora',sans-serif;letter-spacing:.02em;border:1px solid transparent;cursor:pointer;transition:.3s}
+.btn.primary{background:linear-gradient(135deg,#ff8f3a,#ff6a00);color:#fff;box-shadow:0 12px 34px rgba(255,106,0,.38)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(255,106,0,.5)}
+.btn.ghost{border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:#fff;color:#07101c}
+.btn.wa{background:#25d366;color:#04230f}
+.btn.wa:hover{transform:translateY(-3px)}
+
+/* scroll progress + reveal */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--or));z-index:200}
+html.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+html.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* NAV */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 28px));z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:22px;background:rgba(8,16,28,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);transition:.35s}
+.nav.sc{background:rgba(6,12,22,.88);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .ic{width:42px;height:42px;color:var(--or);stroke-width:0;fill:currentColor}
+.logo b{display:block;font:800 22px 'Sora',sans-serif;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font:600 9.5px 'Sora',sans-serif;letter-spacing:.2em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.menu{display:flex;gap:34px;font-size:14.5px;font-weight:500;color:#d6e0ea}
+.menu a{position:relative;padding:6px 0}
+.menu a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--or);transition:.3s}
+.menu a:hover:after{width:100%}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-tel{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:#d6e0ea}
+.nav-tel .ic{width:18px;height:18px;color:var(--or2)}
+.nav .btn{padding:12px 22px}
+.burger{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;align-items:center;justify-content:center;color:#fff}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 130px;overflow:hidden;isolation:isolate;position:relative}
+.hero-bg{position:absolute;inset:0;z-index:-3;background-image:linear-gradient(100deg,rgba(5,10,18,.97) 10%,rgba(5,10,18,.72) 55%,rgba(5,10,18,.45)),var(--img-hero),radial-gradient(900px 520px at 88% 18%,rgba(25,184,198,.32),transparent 60%),radial-gradient(760px 520px at 8% 95%,rgba(255,122,26,.26),transparent 60%),linear-gradient(180deg,#0a1b2b,#050a12);background-size:cover;background-position:center;background-repeat:no-repeat}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%)}
+.gear-big{position:absolute;right:-180px;top:50%;width:760px;height:760px;margin-top:-380px;color:#fff;opacity:.06;z-index:-1;animation:spin 80s linear infinite}
+.gear-big.sm{width:340px;height:340px;right:360px;top:auto;bottom:-120px;margin:0;animation-direction:reverse;color:var(--or);opacity:.1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-grid{display:grid;grid-template-columns:1.55fr .75fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:40px;font-size:13px;font-weight:500;color:#e5eef6;margin-bottom:28px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#35e08a;box-shadow:0 0 0 0 rgba(53,224,138,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(53,224,138,0)}100%{box-shadow:0 0 0 0 rgba(53,224,138,0)}}
+.hero h1{font-size:clamp(34px,5.1vw,70px);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffb36b,#ff6a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.5vw,20px);color:#c4d2e0;max-width:560px;margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.call{border-radius:28px;padding:34px 30px;text-align:left;position:relative;overflow:hidden}
+.call:before{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.4),transparent 70%)}
+.call small{font:600 11px 'Sora',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--or2)}
+.call .big{display:block;font:800 78px 'Sora',sans-serif;line-height:1;margin:10px 0 4px;background:linear-gradient(180deg,#fff,#8fa5bb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.call p{color:var(--muted);font-size:14px}
+.call a{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:500;font-size:14.5px;transition:.3s}
+.call a:hover{background:rgba(255,122,26,.18);border-color:var(--or)}
+.call a .ic{color:var(--or2);width:20px;height:20px}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:90px;z-index:1}
+
+/* MARQUEE */
+.marq{background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0}
+.marq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{display:flex;align-items:center;font:600 14px 'Sora',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:48px;white-space:nowrap}
+.marq span:after{content:'✦';color:var(--or);margin-left:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.acard{border-radius:28px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);transition:.4s}
+.acard:hover{transform:translateY(-8px);border-color:rgba(255,122,26,.5)}
+.ph{aspect-ratio:16/10;background-size:cover;background-position:center;background-repeat:no-repeat;position:relative}
+.ph.a1{background-image:var(--img-about1),linear-gradient(135deg,#ff7a1a,#7a2d00 55%,#0c2a40)}
+.ph.a2{background-image:var(--img-about2),linear-gradient(135deg,#19b8c6,#0c2a40 60%,#050a12)}
+.ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,10,18,.75))}
+.ph .tag{position:absolute;left:22px;bottom:18px;z-index:2;font:700 12px 'Sora',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:8px 16px;border-radius:30px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
+.acard .body{padding:30px 34px 38px}
+.acard h3{font-size:26px;margin-bottom:12px}
+.acard p{color:#b6c4d3}
+.serve{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:center}
+.serve b{font:600 13px 'Sora',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.serve span{padding:10px 20px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;font-weight:500}
+
+/* STATS */
+.stats{padding:0 0 20px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-radius:30px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,122,26,.12),rgba(25,184,198,.1))}
+.stat{padding:44px 30px;border-right:1px solid var(--line);text-align:center}
+.stat:last-child{border:0}
+.stat b{display:block;font:800 clamp(38px,4.6vw,62px) 'Sora',sans-serif;line-height:1;background:linear-gradient(180deg,#fff,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+
+/* SERVICES */
+.head-c{text-align:center}.head-c .sub{margin-inline:auto}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.sv{padding:34px;border-radius:28px;border:1px solid var(--line);background:rgba(255,255,255,.035);position:relative;overflow:hidden;transition:transform .4s,border-color .4s;min-height:260px;display:flex;flex-direction:column}
+.sv:before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0),rgba(255,122,26,.18),transparent 45%);opacity:0;transition:.4s}
+.sv:hover{transform:translateY(-8px);border-color:rgba(255,122,26,.55)}
+.sv:hover:before{opacity:1}
+.sv .num{position:absolute;right:28px;top:22px;font:800 56px 'Sora',sans-serif;color:rgba(255,255,255,.06)}
+.sv .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,122,26,.14);color:var(--or2);border:1px solid rgba(255,122,26,.3);margin-bottom:auto}
+.sv .ico .ic{width:28px;height:28px}
+.sv h3{font-size:23px;margin:32px 0 10px;position:relative}
+.sv p{color:#b3c1d0;position:relative;font-size:15px}
+.sv.span2{grid-column:span 2}
+.sv.or{background:linear-gradient(135deg,#ff8a2e,#c43f06);border:0}
+.sv.or .ico{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff}
+.sv.or p{color:rgba(255,255,255,.92)}
+.sv.or .num{color:rgba(255,255,255,.16)}
+.sv.tl{background:linear-gradient(135deg,#0f6c78,#0c2a40);border-color:rgba(25,184,198,.4)}
+.sv.tl .ico{background:rgba(25,184,198,.2);border-color:rgba(25,184,198,.5);color:#8ff1fb}
+.sv.tl p{color:#c4dfe4}
+
+/* PROCESS */
+.process{background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:70px;position:relative}
+.steps:before{content:'';position:absolute;left:8%;right:8%;top:34px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,122,26,.6) 0 10px,transparent 10px 20px)}
+.step{text-align:center;position:relative;padding:0 6px}
+.step .dot{width:70px;height:70px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;font:800 22px 'Sora',sans-serif;background:var(--bg);border:2px solid var(--or);color:var(--or2);box-shadow:0 0 0 8px rgba(255,122,26,.1),0 0 40px rgba(255,122,26,.3);position:relative;z-index:2}
+.step h3{font-size:21px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* PARTNERS */
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px}
+.pcard{border-radius:32px;padding:44px 38px;text-align:center;transition:.4s;position:relative;overflow:hidden}
+.pcard:hover{transform:translateY(-8px);border-color:rgba(255,122,26,.5)}
+.avatar{width:210px;height:210px;border-radius:50%;margin:0 auto 28px;padding:6px;background:conic-gradient(from 140deg,var(--or),var(--teal),var(--or));position:relative}
+.avatar div{width:100%;height:100%;border-radius:50%;border:6px solid var(--bg);background-size:cover,76px,cover;background-position:top;background-repeat:no-repeat}
+.av1{background-image:var(--img-hermann),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.1'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5'/%3E%3C/svg%3E"),linear-gradient(135deg,#0f2f45,#0a1624)}
+.av2{background-image:var(--img-rudi),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.1'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5'/%3E%3C/svg%3E"),linear-gradient(135deg,#3a1d0a,#0a1624)}
+.pcard h3{font-size:30px}
+.pcard .role{display:inline-block;margin:10px 0 18px;font:600 11px 'Sora',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--or2)}
+.pcard p{color:#b3c1d0;font-size:15px;max-width:460px;margin:0 auto}
+.pcard .btn{margin-top:26px}
+
+/* GALLERY */
+.gal{columns:3;column-gap:16px;margin-top:60px}
+.g{break-inside:avoid;margin:0 0 16px;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid var(--line);background-image:var(--img),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='1'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1'/%3E%3C/svg%3E"),linear-gradient(135deg,#0f2a3d,#143a52 55%,#2a1a0e);background-size:cover,60px,cover;background-position:center;background-repeat:no-repeat;transition:transform .5s,border-color .4s}
+.g:hover{transform:scale(1.02);border-color:var(--or)}
+.g:after{content:attr(data-t);position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;font:600 12px 'Sora',sans-serif;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,10,18,.88));opacity:0;transition:.4s}
+.g:hover:after{opacity:1}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(3,7,12,.94);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
+.lb.on{display:flex}
+.lb div{width:min(1100px,100%);height:min(80vh,100%);background-image:var(--lbimg);background-size:contain;background-position:center;background-repeat:no-repeat}
+
+/* CTA */
+.cta-band{margin:0 auto;border-radius:40px;padding:80px 60px;position:relative;overflow:hidden;background:radial-gradient(600px 300px at 90% 0,rgba(25,184,198,.45),transparent 60%),linear-gradient(135deg,#ff7a1a 0%,#b83a05 55%,#3a1405 100%);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.cta-band:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px)}
+.cta-band>*{position:relative}
+.cta-band h2{font-size:clamp(30px,4vw,50px);font-weight:800}
+.cta-band p{margin-top:16px;color:rgba(255,255,255,.92);font-size:17px;max-width:520px}
+.cta-band .acts{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cta-band .btn.ghost{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.4)}
+
+/* CONTACT */
+.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:56px}
+.c-card{border-radius:30px;padding:40px}
+.c-card h3{font-size:24px;margin-bottom:24px}
+.row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border:0}
+.row .ib{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,122,26,.14);color:var(--or2);border:1px solid rgba(255,122,26,.3);flex:none}
+.row small{display:block;font:600 11px 'Sora',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.row span,.row a{font-size:15.5px;color:#e3ecf5}
+.row a:hover{color:var(--or2)}
+.legal{margin-top:24px;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);font-size:13.5px;color:var(--muted);line-height:1.9}
+.legal b{color:#dce6f0;font-weight:600}
+form label{display:block;font:600 11px 'Sora',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+form input,form textarea{display:block;width:100%;margin-top:8px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:400 15px 'Inter',sans-serif;outline:0;transition:.3s}
+form input:focus,form textarea:focus{border-color:var(--or);background:rgba(255,122,26,.07)}
+form textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.map{margin-top:28px;border-radius:30px;overflow:hidden;border:1px solid var(--line);height:420px;position:relative}
+.map iframe{width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.8) brightness(.92) contrast(.95)}
+
+/* SUBSCRIBE + FOOTER */
+.sub-band{padding:0 0 90px}
+.sub-in{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:38px 44px;border-radius:30px;flex-wrap:wrap}
+.sub-in h3{font-size:30px}
+.sub-in form{display:flex;gap:12px;flex:1;min-width:300px;max-width:560px}
+.sub-in form input{margin:0;flex:1}
+footer{border-top:1px solid var(--line);padding:44px 0;background:#03070d}
+.f-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+.f-in a:hover{color:var(--or2)}
+.wa-float{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:#25d366;color:#04230f;display:grid;place-items:center;z-index:150;box-shadow:0 14px 34px rgba(37,211,102,.45);transition:.3s}
+.wa-float:hover{transform:scale(1.1) rotate(-6deg)}
+.wa-float .ic{width:30px;height:30px;stroke-width:2}
+.wa-float:before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.2s infinite}
+@keyframes ring{to{transform:scale(1.7);opacity:0}}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .menu,.nav-tel{display:none}
+  .burger{display:flex}
+  .nav.open .menu{display:flex;flex-direction:column;gap:6px;position:absolute;top:calc(100% + 10px);left:0;right:0;background:rgba(6,12,22,.97);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
+  .nav.open .menu a{padding:12px 0;font-size:17px}
+  .hero-grid{grid-template-columns:1fr}
+  .call{max-width:420px}
+  .about-grid,.p-grid,.c-grid,.cta-band{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .bento{grid-template-columns:1fr 1fr}
+  .sv.span2{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr;gap:50px 20px}
+  .steps:before{display:none}
+  .gal{columns:2}
+  .cta-band{padding:56px 32px}
+}
+@media(max-width:620px){
+  .sec{padding:80px 0}
+  .bento{grid-template-columns:1fr}
+  .sv.span2{grid-column:auto}
+  .steps{grid-template-columns:1fr}
+  .gal{columns:1}
+  .two{grid-template-columns:1fr}
+  .stat{padding:32px 14px}
+  .c-card{padding:28px 22px}
+  .nav .btn{display:none}
+  .sub-in{padding:30px 24px}
+  .sub-in form{flex-direction:column;min-width:0}
+  .hero{padding-top:130px}
+  .call .big{font-size:64px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ICON SYMBOLS -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="gear" viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="10.2 10.2"/><circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="50" cy="50" r="11" fill="currentColor"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></symbol>
+</defs></svg>
+
+<div class="progress" id="prog"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo">
+    <svg class="ic"><use href="#gear"/></svg>
+    <div><b>HRS</b><small>Engine Repair GmbH</small></div>
+  </a>
+  <nav class="menu">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#partners">Partners</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-r">
+    <a class="nav-tel" href="tel:+4915126543987"><svg class="ic"><use href="#i-phone"/></svg>+49 1512 6543987</a>
+    <a class="btn primary" href="#contact">Contact Us</a>
+    <button class="burger" id="burger" aria-label="Menu"><svg class="ic"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <svg class="gear-big"><use href="#gear"/></svg>
+  <svg class="gear-big sm"><use href="#gear"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill glass rv"><i></i>Bremerhaven · Germany · Marine Engine Specialists</span>
+      <h1 class="rv d1">Repair and Maintenance of <em>Boat Engines</em>, Purchasing Management &amp; Consulting</h1>
+      <p class="lead rv d2">Expert services in repair, maintenance and advice on purchasing equipment for boats</p>
+      <div class="cta rv d3">
+        <a class="btn primary" href="#contact">Contact Us Now <svg class="ic" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#services">Explore Services</a>
+      </div>
+    </div>
+    <aside class="call glass rv d2">
+      <small>Always on call</small>
+      <span class="big">24/7</span>
+      <p>Every day of the year, we are always ready to answer your call.</p>
+      <a href="tel:+4915126543987"><svg class="ic"><use href="#i-phone"/></svg>+49 1512 6543987</a>
+      <a href="tel:+4915204133762"><svg class="ic"><use href="#i-phone"/></svg>+49 1520 4133762</a>
+    </aside>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40c240 60 480 60 720 20s480-40 720 10v20H0z" fill="#08111d"/></svg>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq"><div>
+  <span>Engine Repair</span><span>Maintenance</span><span>Purchasing Management</span><span>Consulting</span><span>Lifecycle Planning</span><span>24/7 Service</span>
+  <span>Engine Repair</span><span>Maintenance</span><span>Purchasing Management</span><span>Consulting</span><span>Lifecycle Planning</span><span>24/7 Service</span>
+</div></div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <span class="eyebrow rv">About us</span>
+    <h2 class="h2 rv d1">About HRS Engine Repair GmbH</h2>
+    <div class="about-grid">
+      <article class="acard rv">
+        <div class="ph a1"><span class="tag">Our Mission</span></div>
+        <div class="body">
+          <h3>Our Mission</h3>
+          <p>At HRS GmbH, our mission is to provide exceptional services and solutions for the shipbuilding industry, shipping companies, and marine inspection firms. We are dedicated to helping our clients in the marine and merchant shipping industries enjoy safe, efficient, and trouble-free voyages. We plan the lifecycle of your vessels with the support of specialized, high-quality, and guaranteed service.</p>
+        </div>
+      </article>
+      <article class="acard rv d2">
+        <div class="ph a2"><span class="tag">Our Services</span></div>
+        <div class="body">
+          <h3>Our Services</h3>
+          <p>We offer a wide range of services, from the maintenance of engines for all types of merchant ships to the management and planning of maintenance and the procurement of parts or components according to their lifespan. Our team of experts is ready to meet all your needs, ensuring an unforgettable experience at sea.</p>
+        </div>
+      </article>
+    </div>
+    <div class="serve rv">
+      <b>We work with</b><span>Shipbuilding industry</span><span>Shipping companies</span><span>Marine inspection firms</span><span>Merchant shipping</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat-grid rv">
+      <div class="stat"><b><span data-to="24">0</span>/<span data-to="7">0</span></b><span>Always reachable</span></div>
+      <div class="stat"><b data-to="365">0</b><span>Days a year, no exceptions</span></div>
+      <div class="stat"><b data-to="2">0</b><span>Main partners, direct contact</span></div>
+      <div class="stat"><b style="font-size:clamp(28px,3.2vw,42px);padding-top:10px">Bremerhaven</b><span>Germany · Port of Weser</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap head-c">
+    <span class="eyebrow rv">What we do</span>
+    <h2 class="h2 rv d1">Everything your vessel needs,<br>from one reliable partner</h2>
+    <p class="sub rv d2">From engine maintenance to purchasing advice, we plan the whole lifecycle of your ship.</p>
+  </div>
+  <div class="wrap">
+    <div class="bento">
+      <article class="sv or span2 rv"><span class="num">01</span><div class="ico"><svg class="ic"><use href="#i-wrench"/></svg></div><h3>Engine Maintenance &amp; Repair</h3><p>Preventive and corrective maintenance for engines of all types of merchant ships, carried out by our specialized team so your voyages stay safe and trouble-free.</p></article>
+      <article class="sv rv d1"><span class="num">02</span><div class="ico"><svg class="ic"><use href="#i-cal"/></svg></div><h3>Maintenance Planning</h3><p>Management and planning of maintenance, tailored to the needs of every vessel.</p></article>
+      <article class="sv rv"><span class="num">03</span><div class="ico"><svg class="ic"><use href="#i-box"/></svg></div><h3>Parts &amp; Components</h3><p>Procurement of parts and components according to their lifespan.</p></article>
+      <article class="sv tl span2 rv d1"><span class="num">04</span><div class="ico"><svg class="ic"><use href="#i-compass"/></svg></div><h3>Purchasing Advisory &amp; Consulting</h3><p>Advice on the purchase of equipment and parts required in the planning of the ship's useful life, so every investment adds value.</p></article>
+      <article class="sv rv"><span class="num">05</span><div class="ico"><svg class="ic"><use href="#i-cycle"/></svg></div><h3>Lifecycle Planning</h3><p>We plan the full lifecycle of your vessels with high-quality, guaranteed service.</p></article>
+      <article class="sv span2 rv d1"><span class="num">06</span><div class="ico"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Solutions Tailored to You</h3><p>Our goal is that every customer finds the solution tailored to their needs. We deliver a service that adds value to your investment or asset.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec process" id="process">
+  <div class="wrap head-c">
+    <span class="eyebrow rv">How we work</span>
+    <h2 class="h2 rv d1">From the first call to smooth sailing</h2>
+  </div>
+  <div class="wrap">
+    <div class="steps">
+      <div class="step rv"><div class="dot">01</div><h3>Consult</h3><p>Tell us about your vessel. We are available 24/7 to listen.</p></div>
+      <div class="step rv d1"><div class="dot">02</div><h3>Plan</h3><p>We plan maintenance and the lifecycle of your ship.</p></div>
+      <div class="step rv d2"><div class="dot">03</div><h3>Service</h3><p>Repair, maintenance and procurement of parts by our experts.</p></div>
+      <div class="step rv d3"><div class="dot">04</div><h3>Support</h3><p>Ongoing advice for safe, efficient and trouble-free voyages.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="sec" id="partners">
+  <div class="wrap head-c">
+    <span class="eyebrow rv">The people</span>
+    <h2 class="h2 rv d1">Main Partners</h2>
+  </div>
+  <div class="wrap p-grid">
+    <article class="pcard glass rv">
+      <div class="avatar"><div class="av1"></div></div>
+      <h3>Hermann Schoess</h3><span class="role">Main Partner</span>
+      <p>At HRS Repair GmbH, we are dedicated to providing exceptional services in the industry. Our goal is to ensure that every customer finds the solution tailored to their needs. We deliver a service that adds value to your investment or asset.</p>
+      <a class="btn primary" href="tel:+4915126543987"><svg class="ic" style="width:18px;height:18px"><use href="#i-phone"/></svg>Mobil: +49 15126543987</a>
+    </article>
+    <article class="pcard glass rv d2">
+      <div class="avatar"><div class="av2"></div></div>
+      <h3>Rudi Stang</h3><span class="role">Main Partner</span>
+      <p>Our company provides preventive and corrective maintenance services to the ships we service and offers an advisory service in the purchase of equipment and parts required in the planning of the ship's useful life.</p>
+      <a class="btn primary" href="tel:+4915204133762"><svg class="ic" style="width:18px;height:18px"><use href="#i-phone"/></svg>Mobil: +49 15204133762</a>
+    </article>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery" style="padding-top:40px">
+  <div class="wrap head-c">
+    <span class="eyebrow rv">Our work</span>
+    <h2 class="h2 rv d1">Gallery of our projects and repairs</h2>
+    <p class="sub rv d2">Real engine rooms, real vessels, real results.</p>
+  </div>
+  <div class="wrap gal">
+    <figure class="g rv" data-t="Project 01" style="--img:url('images/g1.webp');aspect-ratio:3/4"></figure>
+    <figure class="g rv" data-t="Project 02" style="--img:url('images/g2.webp');aspect-ratio:4/5"></figure>
+    <figure class="g rv" data-t="Project 03" style="--img:url('images/g3.webp');aspect-ratio:1/1"></figure>
+    <figure class="g rv" data-t="Project 04" style="--img:url('images/g4.webp');aspect-ratio:4/3"></figure>
+    <figure class="g rv" data-t="Project 05" style="--img:url('images/g5.webp');aspect-ratio:3/4"></figure>
+    <figure class="g rv" data-t="Project 06" style="--img:url('images/g6.webp');aspect-ratio:4/5"></figure>
+    <figure class="g rv" data-t="Project 07" style="--img:url('images/g7.webp');aspect-ratio:1/1"></figure>
+    <figure class="g rv" data-t="Project 08" style="--img:url('images/g8.webp');aspect-ratio:3/4"></figure>
+    <figure class="g rv" data-t="Project 09" style="--img:url('images/g9.webp');aspect-ratio:4/3"></figure>
+    <figure class="g rv" data-t="Project 10" style="--img:url('images/g10.webp');aspect-ratio:4/3"></figure>
+    <figure class="g rv" data-t="Project 11" style="--img:url('images/g11.webp');aspect-ratio:1/1"></figure>
+    <figure class="g rv" data-t="Project 12" style="--img:url('images/g12.webp');aspect-ratio:4/5"></figure>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:20px 0 110px">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div>
+        <h2>Or even better, come and visit us!</h2>
+        <p>We love welcoming our customers, so come anytime, 24/7 every day of the year, we are always ready to answer your call.</p>
+      </div>
+      <div class="acts">
+        <a class="btn wa" href="https://wa.me/4915126543987" target="_blank" rel="noopener"><svg class="ic" style="width:20px;height:20px"><use href="#i-chat"/></svg>Send us a message</a>
+        <a class="btn ghost" href="tel:+4915126543987"><svg class="ic" style="width:18px;height:18px"><use href="#i-phone"/></svg>Call now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow rv">Get in touch</span>
+    <h2 class="h2 rv d1">Contact Us</h2>
+    <div class="c-grid">
+      <div class="c-card glass rv">
+        <h3>HRS Engine Repair GmbH</h3>
+        <div class="row"><div class="ib"><svg class="ic"><use href="#i-pin"/></svg></div><div><small>Address</small><span>Bürgermeister-Smidt-Straße 178, 27568<br>Bremerhaven, Germany</span></div></div>
+        <div class="row"><div class="ib"><svg class="ic"><use href="#i-mail"/></svg></div><div><small>Email</small><a href="mailto:Service@info-hrs.com">Service@info-hrs.com</a></div></div>
+        <div class="row"><div class="ib"><svg class="ic"><use href="#i-phone"/></svg></div><div><small>Mobil</small><a href="tel:+4915126543987">+49 15126543987</a> &nbsp;·&nbsp; <a href="tel:+4915204133762">+49 15204133762</a></div></div>
+        <div class="row"><div class="ib"><svg class="ic"><use href="#i-clock"/></svg></div><div><small>Schedule</small><span>We serve our clients and prospects 24/7 every day of the year.</span></div></div>
+        <div class="legal"><b>Amtsgericht Bremen</b>, HRB 42441 HB<br><b>Ust-Id.Nr.:</b> DE461394169<br><b>Weser-Elbe Sparkasse</b><br><b>IBAN</b> DE79 2925 0000 1030 3663 81 · <b>BIC</b> BRLADE21BRS</div>
+      </div>
+      <div class="c-card glass rv d2">
+        <h3>Send us a message</h3>
+        <form id="cf">
+          <div class="two">
+            <label>Name<input id="n" required placeholder="Your name"></label>
+            <label>Email<input id="e" type="email" required placeholder="you@company.com"></label>
+          </div>
+          <label>Subject<input id="s" placeholder="Engine repair, maintenance, purchasing..."></label>
+          <label>Message<textarea id="m" required placeholder="Tell us about your vessel and what you need..."></textarea></label>
+          <button class="btn primary" type="submit">Send message <svg class="ic" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe loading="lazy" title="HRS Engine Repair GmbH map" src="https://maps.google.com/maps?q=B%C3%BCrgermeister-Smidt-Stra%C3%9Fe%20178%2C%2027568%20Bremerhaven&z=14&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="sub-band">
+  <div class="wrap">
+    <div class="sub-in glass rv">
+      <h3>Subscribe</h3>
+      <form id="sf"><input type="email" required placeholder="Email"><button class="btn primary" type="submit">Register</button></form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-in">
+    <div class="logo"><svg class="ic"><use href="#gear"/></svg><div><b>HRS</b><small>Engine Repair GmbH</small></div></div>
+    <span>Copyright © 2026 HRS Repair GmbH · All rights reserved</span>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/4915126543987" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
+<div class="lb" id="lb"><div></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+// nav + progress
+const nav=$('#nav'),prog=$('#prog');
+addEventListener('scroll',()=>{
+  nav.classList.toggle('sc',scrollY>40);
+  prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+});
+$('#burger').onclick=()=>nav.classList.toggle('open');
+$$('.menu a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const t=e.target,to=+t.dataset.to;let c=0;const step=Math.max(1,Math.ceil(to/60));
+  const iv=setInterval(()=>{c=Math.min(to,c+step);t.textContent=c;if(c>=to)clearInterval(iv)},24);
+  co.unobserve(t);
+}),{threshold:.5});
+$$('[data-to]').forEach(el=>co.observe(el));
+// glow follows mouse on service cards
+$$('.sv').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+// lightbox
+const lb=$('#lb');
+$$('.g').forEach(g=>g.onclick=()=>{lb.style.setProperty('--lbimg',getComputedStyle(g).getPropertyValue('--img'));lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+// forms
+$('#cf').onsubmit=e=>{e.preventDefault();
+  const sub=encodeURIComponent($('#s').value||'Website enquiry'),
+  body=encodeURIComponent('Name: '+$('#n').value+'\nEmail: '+$('#e').value+'\n\n'+$('#m').value);
+  location.href='mailto:Service@info-hrs.com?subject='+sub+'&body='+body;
+};
+$('#sf').onsubmit=e=>{e.preventDefault();e.target.innerHTML='<span style="color:#8ff1b5;font-weight:600">✓ Thank you for subscribing!</span>'};
+</script>
+</body>
+</html>
